@@ -1,0 +1,43 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Pizza Creator";
+}
+
+<div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+        <h1 class="display-5 mb-1">Pizza Creator</h1>
+        <p class="text-muted mb-0">Name your pizza and choose the ingredients you want.</p>
+    </div>
+    <a class="btn btn-primary" asp-page="/Create">Create pizza</a>
+</div>
+
+@if (Model.Pizzas.Count == 0)
+{
+    <div class="alert alert-info">
+        No pizzas have been created yet.
+    </div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var pizza in Model.Pizzas)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h2 class="h5 card-title">@pizza.Name</h2>
+                        <p class="fw-bold mb-2">Total price: @pizza.TotalPrice kr</p> @* Shows the saved total price for this pizza. *@
+                        <p class="card-text text-muted mb-2">Ingredients</p>
+                        <ul class="mb-0">
+                            @foreach (var ingredient in pizza.Ingredients)
+                            {
+                                <li>@ingredient</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
